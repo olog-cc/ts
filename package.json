@@ -1,7 +1,7 @@
 {
   "name": "olog",
   "version": "0.1.0",
-  "description": "olog — the log is the state machine. Ontology-organized logging for the AI era.",
+  "description": "olog \u2014 the log is the state machine. Ontology-organized logging for the AI era.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -29,10 +29,14 @@
     "build": "tsc -p tsconfig.json",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "replay": "node dist/cli.js replay"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.7.0"
+  },
+  "bin": {
+    "olog": "./dist/cli.js"
   }
 }

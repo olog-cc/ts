@@ -130,3 +130,15 @@ test('a dangling link is reported when the target does not exist yet', () => {
   assert.equal(anomalies[0].kind, 'dangling_link');
   assert.equal(anomalies[0].target, 'ghost');
 });
+
+test('an empty ontology is casual — states, but no checks', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'olog-'));
+  // no ontology.tsv at all — and the log file does not exist yet
+  const log = Olog.open(dir);
+  log.emit('Request', 'a', 'queued');
+  log.emit('Request', 'a', 'running');
+
+  const { states, anomalies } = log.replay();
+  assert.equal(anomalies.length, 0);
+  assert.equal(states.Request?.a?.state, 'running');
+});

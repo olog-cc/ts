@@ -5,7 +5,7 @@
  *   <dir>/olog.log.jsonl      the events, one per line, append-only
  */
 
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import type { OlogEvent, ReplayResult } from './event.ts';
@@ -132,6 +132,8 @@ export class Olog {
 
   private append(e: OlogEvent): void {
     const line = JSON.stringify(e) + '\n';
+    // the directory may not exist yet — a log directory is created on first write
+    mkdirSync(path.dirname(this.logPath), { recursive: true });
     appendFileSync(this.logPath, line);
     this.events_.push(e);
   }
